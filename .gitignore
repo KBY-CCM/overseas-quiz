@@ -1,0 +1,12 @@
+# 일회성 압축 스크립트 (로컬에서만 쓰고 저장소엔 올리지 않음)
+_compress-images.ps1
+
+# Claude Code 로컬 설정
+.claude/
+
+# 편집기/OS 잡파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

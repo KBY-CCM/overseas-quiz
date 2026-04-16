@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>해외 / 국내 맞추기 퀴즈</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="title">해외 / 국내 맞추기</h1>
+      <div class="score-box">
+        <span class="score-item">
+          <span class="score-item-label">정답</span>
+          <span id="score" class="score-item-value score-correct">0</span>
+        </span>
+        <span class="score-sep">·</span>
+        <span class="score-item">
+          <span class="score-item-label">진행</span>
+          <span id="progress" class="score-item-value">0</span>
+        </span>
+        <span class="score-sep">·</span>
+        <span class="score-item">
+          <span class="score-item-label">전체</span>
+          <span id="total" class="score-item-value score-muted">0</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 로딩 / 에러 상태 -->
+      <div id="status-screen" class="status-screen">
+        <p id="status-text">문제를 불러오는 중…</p>
+      </div>
+
+      <!-- 퀴즈 화면 -->
+      <section id="quiz-screen" class="quiz-screen hidden">
+        <div class="image-wrap" id="image-wrap">
+          <img id="quiz-image" class="quiz-image" alt="quiz image" title="" draggable="false" oncontextmenu="return false;" />
+          <div id="lens" class="lens" aria-hidden="true"></div>
+          <div id="hint-used-badge" class="hint-used-badge hidden">힌트 사용됨</div>
+        </div>
+
+        <!-- 정답 공개 패널 -->
+        <div id="answer-panel" class="answer-panel hidden">
+          <div class="answer-result" id="answer-result">
+            <span id="result-mark">●</span>
+            <span id="result-text">정답!</span>
+          </div>
+          <div class="answer-meta">
+            <span class="answer-tag" id="answer-tag">국내</span>
+          </div>
+          <img id="answer-image" class="answer-image" alt="정답 사진" />
+        </div>
+
+        <!-- 버튼 영역 -->
+        <div class="controls">
+          <div id="choice-buttons" class="choice-buttons">
+            <button class="btn btn-ov" data-choice="OV">해외</button>
+            <button class="btn btn-kr" data-choice="KR">국내</button>
+          </div>
+
+          <div class="sub-controls">
+            <button id="hint-btn" class="btn btn-hint">힌트 (돋보기)</button>
+            <button id="next-btn" class="btn btn-next hidden">다음 문제 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과 화면 -->
+      <section id="result-screen" class="result-screen hidden">
+        <h2>모든 문제 완료!</h2>
+        <p class="final-score">
+          최종 점수 <strong id="final-score">0</strong> / <strong id="final-total">0</strong>
+        </p>
+        <p class="final-percent" id="final-percent">0%</p>
+        <button id="restart-btn" class="btn btn-restart">다시하기</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>사진을 보고 해외인지 국내인지 맞춰보세요.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

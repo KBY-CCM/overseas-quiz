@@ -1,0 +1,333 @@
+/* ===== Reset / Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f172a;
+  --bg-soft: #1e293b;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-soft: #475569;
+  --muted: #94a3b8;
+  --border: #e2e8f0;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --kr: #ef4444;        /* 국내 = 빨강 */
+  --kr-hover: #dc2626;
+  --ov: #3b82f6;        /* 해외 = 파랑 */
+  --ov-hover: #2563eb;
+
+  --correct: #10b981;
+  --wrong: #ef4444;
+  --hint: #f59e0b;
+  --hint-hover: #d97706;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --radius: 14px;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+               "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+  background: linear-gradient(160deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  min-height: 100%;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== Top Bar ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.score-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+.score-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.score-item-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.score-item-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.score-item-value.score-correct { color: var(--correct); }
+.score-item-value.score-muted   { color: var(--muted); }
+.score-sep { color: var(--border); }
+
+/* ===== Stage ===== */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-screen {
+  padding: 60px 20px;
+  text-align: center;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-soft);
+}
+
+/* ===== Quiz Screen ===== */
+.quiz-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.image-wrap {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  width: fit-content;       /* 이미지 크기에 맞게 틀이 줄어듦 */
+  max-width: 100%;
+  align-self: center;       /* flex column 안에서 가운데 정렬 */
+  line-height: 0;           /* 이미지 아래 여백 제거 */
+}
+
+.quiz-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;         /* 세로 사진이어도 한 화면 안에 들어옴 */
+  width: auto;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 돋보기 렌즈 */
+.lens {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  display: none;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.lens.active { display: block; }
+@media (max-width: 520px) {
+  .lens { width: 140px; height: 140px; }
+}
+
+.hint-used-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(245, 158, 11, 0.95);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 4;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Answer Panel ===== */
+.answer-panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: slideUp 0.35s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.answer-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.answer-result.correct { color: var(--correct); }
+.answer-result.wrong   { color: var(--wrong); }
+#result-mark { font-size: 24px; }
+
+.answer-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.answer-tag {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--muted);
+}
+.answer-tag.kr { background: var(--kr); }
+.answer-tag.ov { background: var(--ov); }
+
+.answer-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;     /* 문제 사진과 동일한 규칙으로 — 세로/가로 비율 그대로 */
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* ===== Controls ===== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sub-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  font-family: inherit;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ov { background: var(--ov); }
+.btn-ov:hover:not(:disabled) { background: var(--ov-hover); }
+.btn-kr { background: var(--kr); }
+.btn-kr:hover:not(:disabled) { background: var(--kr-hover); }
+
+.btn-hint { background: var(--hint); }
+.btn-hint:hover:not(:disabled) { background: var(--hint-hover); }
+.btn-next { background: var(--primary); }
+.btn-next:hover:not(:disabled) { background: var(--primary-hover); }
+
+.btn-restart {
+  background: var(--primary);
+  padding: 14px 28px;
+  font-size: 16px;
+}
+.btn-restart:hover { background: var(--primary-hover); }
+
+/* 선택된 버튼 강조 / 비활성 처리 */
+.choice-buttons .btn.picked {
+  outline: 3px solid rgba(15, 23, 42, 0.25);
+  outline-offset: 2px;
+}
+.choice-buttons .btn.faded { opacity: 0.45; }
+
+/* ===== Result Screen ===== */
+.result-screen {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  animation: slideUp 0.4s ease;
+}
+.result-screen h2 { font-size: 22px; }
+.final-score { font-size: 18px; color: var(--text-soft); }
+.final-score strong { color: var(--text); font-size: 22px; }
+.final-percent {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 8px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 520px) {
+  .title { font-size: 15px; }
+  .score-box { font-size: 12px; padding: 5px 10px; gap: 6px; }
+  .score-item-value { font-size: 14px; }
+  .score-item-label { font-size: 10px; }
+  .btn { padding: 14px 14px; font-size: 15px; }
+  .answer-result { font-size: 18px; }
+  .app { padding: 12px 10px 30px; gap: 14px; }
+  .quiz-image,
+  .answer-image { max-height: 60vh; }
+}
